@@ -47,5 +47,6 @@
   - `EXERCICES` (`EX_SPE`, `EX_NS`) et `SUJETS` : exercices type bac et sujets blancs (12 QCM + exercices totalisant 14 points), affichés avec énoncé, indices et corrigé dépliables. Indiquer honnêtement la source (« D'après le sujet zéro… », « Sur le modèle de… », « Exercice original »). Les sujets officiels ne sont pas recopiés : la fiche Méthodologie renvoie vers Eduscol et l'APMEP.
   - Outils de figures : `graph()`, `tree()`, `cercleTrigo()`, `tv()` (tableaux de signes et de variations).
   - Sans calculatrice : choisir des valeurs calculables à la main, ou donner les valeurs approchées utiles dans l'énoncé. Vérifier chaque calcul.
+- Sur les trois sites, chaque espace dépliable se termine par une petite barre « ▲ » (`.accord-close`, ajoutée par `toggleAccord` à la première ouverture) qui le referme par le bas.
 - Aucune case à cocher sur les trois sites (la progression n'est pas conservée). Les fiches réécrites commencent par le résumé du thème et une liste fixe « 🎯 Objectifs d'apprentissage » repliée (formulée comme dans les programmes : savoir…, comprendre…, connaître… ; si on les atteint, on est prêt pour le bac sur ce thème).
 - Pas de commentaires ni de lignes vides dans le code.

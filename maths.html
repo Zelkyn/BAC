@@ -212,6 +212,8 @@ body.night [style*="background:#f9f9f9"] {
 .accord-chevron.open { transform: rotate(180deg); }
 .accord-content { display: none; }
 .accord-content.open { display: block; }
+.accord-close { display: flex; justify-content: center; align-items: center; width: 100%; height: 24px; margin: 8px 0 2px; padding: 0; border: none; border-top: 1px solid var(--border); border-radius: 0 0 8px 8px; background: transparent; color: var(--card-sub); font-size: 12px; line-height: 1; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.accord-close:hover, .accord-close:focus-visible { background: var(--accent-soft); color: var(--accent); }
 .accord-h1 > span:first-child,
 .accord-h2 > span:first-child { flex: 1; padding-right: 12px; }
 .accord-sub + .accord-sub { border-top: 1px solid rgba(0,0,0,0.06); }
@@ -3478,6 +3480,17 @@ function toggleAccord(el){
   while (content && !content.classList.contains('accord-content')) content = content.nextElementSibling;
   if (!content) return;
   const isOpen = content.classList.toggle('open');
+  if (isOpen && !content.querySelector(':scope > .accord-close, :scope > :last-child > .accord-close')) {
+    const bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'accord-close';
+    bar.setAttribute('aria-label', 'Refermer');
+    bar.title = 'Refermer';
+    bar.textContent = '▲';
+    bar.onclick = () => { toggleAccord(el); const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight) el.scrollIntoView({block: 'nearest'}); };
+    const last = content.lastElementChild;
+    (content.children.length === 1 && last && /accord-(body|block)-inner/.test(last.className) ? last : content).appendChild(bar);
+  }
   const chevron = el.querySelector('.accord-chevron');
   if (chevron) chevron.classList.toggle('open', isOpen);
   el.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
