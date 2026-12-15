@@ -157,12 +157,6 @@ body.night #fc-back { background: linear-gradient(135deg, #051009, #0d2818); }
   letter-spacing: 1px;
   text-align: center;
 }
-#fc-hint {
-  color: rgba(255,255,255,0.4);
-  font-family: Georgia, serif;
-  font-size: 12px;
-  font-style: italic;
-}
 #fc-empty {
   color: white;
   font-family: Georgia, serif;
@@ -595,7 +589,6 @@ body.night .aretenir { background: rgba(60,190,110,0.10); }
 #fc-title,
 #fc-counter { font-family: var(--font-serif); }
 #fc-title { opacity: 0.85; }
-#fc-hint { color: rgba(255,255,255,0.55); }
 @media (max-width: 600px) {
   #home h1 { font-size: 34px; }
   .card { padding: 18px 20px; }
@@ -662,7 +655,6 @@ body.night .fiche-fr { --accent:#ff8a7a; --accent-2:#c0463c; --accent-soft:rgba(
 .fr-meta { font-size:15px; color:var(--card-sub); margin:0 0 12px; text-align:center; }
 .fr-intro { margin:4px 0 10px; }
 .fr-intro > *:first-child { margin-top:0; }
-.fr-hint { font-size:14px; color:var(--card-sub); font-style:italic; margin:4px 0 8px; }
 .lien-fiche, .fr-tout { font-family:Georgia,serif; font-size:14px; color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-mid); border-radius:16px; padding:4px 12px; cursor:pointer; margin:2px 4px 2px 0; }
 .lien-fiche:hover, .fr-tout:hover { background:var(--accent-mid); }
 .fr-meta .lien-fiche { font-size:14px; padding:2px 10px; margin:0; }
@@ -729,7 +721,6 @@ body.night .fiche-fr .tbl th { background:var(--accent-2); }
 .card-ordre button:hover, .ed-ops button:hover { background: var(--accent-mid); }
 .ajout-btn { align-self: stretch; font-family: var(--font-serif); font-size: 15px; color: var(--accent); background: transparent; border: 1.5px dashed var(--accent-mid); border-radius: 14px; padding: 12px; cursor: pointer; margin: 4px 0; }
 .ajout-btn:hover { background: var(--accent-soft); }
-.perso-aide { font-size: 14px; color: var(--card-sub); font-style: italic; text-align: center; margin: 0 0 4px; line-height: 1.5; }
 .perso-actions { display: flex; justify-content: flex-end; margin: 0 0 10px; }
 .perso-vide { margin: 30px 0 18px; }
 .fiche-fr .perso-vide + .perso-actions { justify-content: center; }
@@ -1982,7 +1973,7 @@ function ficheTextePerso(t, num){
   });
   const entete = meta + descHTML(t) + (t.problematique.trim() ? `<div class="problematique"><span class="problematique-label">Problématique</span>${fmtLigne(t.problematique)}</div>` : "");
   const fc = fcRow(fcBtn(id, "lignes", "Lignes et analyses") + fcBtn(id, "oral", "Préparer l'oral") + fcBtn(id, "perso", "Mes flashcards"));
-  const texte = lignes ? `<p class="fr-hint">Touche une ligne pour afficher son analyse.</p><button type="button" class="fr-tout" onclick="toutDeplier(this)">⤵ Tout déplier</button><div class="texte-wrap">${lignes}</div>` : `<p class="empty-msg">Le texte n'a pas encore été saisi.</p>`;
+  const texte = lignes ? `<button type="button" class="fr-tout" onclick="toutDeplier(this)">⤵ Tout déplier</button><div class="texte-wrap">${lignes}</div>` : `<p class="empty-msg">Le texte n'a pas encore été saisi.</p>`;
   const plan = t.mouvements.length ? bloc("Plan : les mouvements du texte", `<ul class="plan-list">${t.mouvements.map(m => `<li>${m.de ? `<span class="pl-lines">${cap(unite)} ${m.de}${m.a ? " à " + m.a : ""}</span>` : ""}${esc(cap(m.t))}</li>`).join("")}</ul>`) : "";
   const rubs = t.rubriques.filter(r => r.c.trim()).map(r => bloc(esc(r.t || "Rubrique"), fmt(r.c))).join("");
   return `<div class="fiche-ses fiche-fr">${actionsPerso("textes", t, false)}${entete}${fc}${partie("📜 Le texte et son analyse linéaire", texte)}${plan || rubs ? partie("🎤 Préparer l'oral", plan + rubs) : ""}${fcChapitre(id)}</div>`;
@@ -2006,7 +1997,7 @@ function listePerso(type){
     h = perso[type].map(carte).join("") || `<p class="empty-msg">Aucun${type === "oeuvres" ? "e œuvre" : " auteur"} pour le moment : ajoute ceux de ton cours.</p>`;
     h += `<button type="button" class="ajout-btn" onclick="ajouterFiche('${type}')">＋ Ajouter un${type === "oeuvres" ? "e œuvre" : " auteur"}</button>`;
   }
-  document.getElementById("content").innerHTML = `<div id="subList"><p class="perso-aide">Touche une fiche pour l'ouvrir et la personnaliser. Les flèches ↑ ↓ changent l'ordre.</p>${h}</div>`;
+  document.getElementById("content").innerHTML = `<div id="subList">${h}</div>`;
 }
 function deplacerFiche(type, id, dir){
   const a = perso[type], i = a.findIndex(f => f.id === id);
@@ -2530,18 +2521,15 @@ function shuffle(arr) {
 function fcRender() {
   const box = document.getElementById("fc-box");
   const controls = document.getElementById("fc-controls");
-  const hint = document.getElementById("fc-hint");
   const empty = document.getElementById("fc-empty");
   if (fcDeck.length === 0) {
     box.style.display = "none";
     controls.style.display = "none";
-    hint.style.display = "none";
     empty.style.display = "block";
     return;
   }
   box.style.display = "block";
   controls.style.display = "flex";
-  hint.style.display = "block";
   empty.style.display = "none";
   document.getElementById("fc-inner").classList.remove("flipped");
   const card = fcDeck[fcIndex];
@@ -2756,7 +2744,6 @@ initCompte();
       </div>
     </div>
   </div>
-  <div id="fc-hint">Clique sur la carte pour voir la réponse</div>
   <div id="fc-controls">
     <button class="fc-nav" id="fc-prev" onclick="fcNav(-1)">‹</button>
     <div id="fc-counter">1 / 1</div>
