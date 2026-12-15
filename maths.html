@@ -160,12 +160,6 @@ body.night #fc-back { background: linear-gradient(135deg, #051009, #0d2818); }
   letter-spacing: 1px;
   text-align: center;
 }
-#fc-hint {
-  color: rgba(255,255,255,0.4);
-  font-family: Georgia, serif;
-  font-size: 12px;
-  font-style: italic;
-}
 #fc-empty {
   color: white;
   font-family: Georgia, serif;
@@ -598,7 +592,6 @@ body.night .aretenir { background: rgba(60,190,110,0.10); }
 #fc-title,
 #fc-counter { font-family: var(--font-serif); }
 #fc-title { opacity: 0.85; }
-#fc-hint { color: rgba(255,255,255,0.55); }
 @media (max-width: 600px) {
   #home h1 { font-size: 34px; }
   .card { padding: 18px 20px; }
@@ -3434,18 +3427,15 @@ function collectAll(obj) {
 function fcRender() {
   const box = document.getElementById("fc-box");
   const controls = document.getElementById("fc-controls");
-  const hint = document.getElementById("fc-hint");
   const empty = document.getElementById("fc-empty");
   if (fcDeck.length === 0) {
     box.style.display = "none";
     controls.style.display = "none";
-    hint.style.display = "none";
     empty.style.display = "block";
     return;
   }
   box.style.display = "block";
   controls.style.display = "flex";
-  hint.style.display = "block";
   empty.style.display = "none";
   document.getElementById("fc-inner").classList.remove("flipped");
   const card = fcDeck[fcIndex];
@@ -3649,7 +3639,6 @@ renderHome();
       </div>
     </div>
   </div>
-  <div id="fc-hint">Clique sur la carte pour voir la réponse</div>
   <div id="fc-controls">
     <button class="fc-nav" id="fc-prev" onclick="fcNav(-1)">‹</button>
     <div id="fc-counter">1 / 1</div>
