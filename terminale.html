@@ -687,6 +687,14 @@ body.night .tampon-hp, body.night .tampon-hp-mini { color: #ff7b6b; border-color
 .mx-fork { display: flex; gap: 8px; flex-wrap: wrap; }
 .mx-fork > .mx-e { flex: 1 1 200px; min-width: 0; }
 .mx-n { font-size: 14px; color: var(--card-sub); font-style: italic; margin: 8px 0 0; line-height: 1.5; }
+.axes-rouges .accord-section:not(.objectifs-sec) > .accord-h1,
+body.night .axes-rouges .accord-section:not(.objectifs-sec) > .accord-h1 { background: linear-gradient(135deg, #c0392b, #8e2219); }
+.axes-rouges .accord-section:not(.objectifs-sec) > .accord-h1:hover,
+body.night .axes-rouges .accord-section:not(.objectifs-sec) > .accord-h1:hover { background: linear-gradient(135deg, #a93226, #771c14); }
+.axes-bleus .accord-section:not(.objectifs-sec) > .accord-h1,
+body.night .axes-bleus .accord-section:not(.objectifs-sec) > .accord-h1 { background: linear-gradient(135deg, #2f6fb8, #1b3f73); }
+.axes-bleus .accord-section:not(.objectifs-sec) > .accord-h1:hover,
+body.night .axes-bleus .accord-section:not(.objectifs-sec) > .accord-h1:hover { background: linear-gradient(135deg, #285f9f, #15325c); }
 .fiche-hggsp .objectifs-sec > .accord-h1,
 body.night .fiche-hggsp .objectifs-sec > .accord-h1 { background: linear-gradient(135deg, #2e9e5b, #1f6b40); }
 .fiche-hggsp .objectifs-sec > .accord-h1:hover,
@@ -728,7 +736,7 @@ const matieres = [
         id:"espaces-conquete",
         title:"De nouveaux espaces de conquête",
         content:`
-<div class="fiche-ses fiche-hggsp" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses fiche-hggsp axes-rouges" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="tampon-hp" role="note">Hors programme<span>Thème non évalué à l'épreuve écrite du bac 2027 (il peut servir au Grand oral).</span></div><div class="aretenir" style="margin-bottom:14px"><strong>Le thème en une phrase :</strong> l'océan et l'espace, longtemps inaccessibles, sont devenus grâce à la technique des espaces de conquête où les États (et désormais des entreprises) affirment leur <span class="gl" data-gl="puissance" role="button" tabindex="0">puissance</span> et s'affrontent, mais où le coût, le droit et la fragilité des ressources obligent aussi à coopérer ; la Chine en est aujourd'hui le meilleur exemple.</div>
 <div class="accord-section objectifs-sec">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -1677,7 +1685,7 @@ const matieres = [
         id:"guerre-paix",
         title:"Faire la guerre, faire la paix : formes de conflits et modes de résolution",
         content:`
-<div class="fiche-ses fiche-hggsp" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses fiche-hggsp axes-rouges" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="aretenir" style="margin-bottom:14px"><strong>Le thème en une phrase :</strong> la guerre est un instrument politique (<span class="gl" data-gl="clausewitz" role="button" tabindex="0">Clausewitz</span>) dont les formes ont changé, des guerres entre souverains du XVIII<sup>e</sup> siècle aux guerres contre des réseaux transnationaux ; faire la paix est devenu d'autant plus difficile, du traité entre États souverains (Westphalie) à la <span class="gl" data-gl="securite-collective" role="button" tabindex="0">sécurité collective</span> (<span class="gl" data-gl="onu" role="button" tabindex="0">ONU</span>). Le Moyen-Orient réunit toutes ces dimensions.</div>
 <div class="accord-section objectifs-sec">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -3195,7 +3203,7 @@ const matieres = [
         id:"histoires-memoires",
         title:"Histoire et mémoires",
         content:`
-<div class="fiche-ses fiche-hggsp" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses fiche-hggsp axes-rouges" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="tampon-hp" role="note">Hors programme<span>Thème non évalué à l'épreuve écrite du bac 2027 (il peut servir au Grand oral).</span></div><div class="aretenir" style="margin-bottom:14px"><strong>Le thème en une phrase :</strong> les sociétés se rapportent à leur passé conflictuel par des mémoires plurielles et affectives et par une histoire critique fondée sur des sources ; face aux crimes de masse, la justice (locale, nationale, internationale) s'y ajoute pour juger, établir les faits et reconnaître les victimes. Le <span class="gl" data-gl="shoah" role="button" tabindex="0">génocide des Juifs</span> et des Tsiganes montre comment lieux, procès et œuvres construisent ensemble la mémoire.</div>
 <div class="accord-section objectifs-sec">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -4300,7 +4308,7 @@ const matieres = [
         id:"patrimoine",
         title:"Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
         content:`
-<div class="fiche-ses fiche-hggsp" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses fiche-hggsp axes-rouges" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="aretenir" style="margin-bottom:14px"><strong>Le thème en une phrase :</strong> le patrimoine est ce qu'une société choisit de conserver et de transmettre ; cette notion, passée du bien familial au bien de la nation puis de l'humanité, est devenue un enjeu <span class="gl" data-gl="geopolitique" role="button" tabindex="0">géopolitique</span> : les États l'utilisent pour leur identité et leur rayonnement, se le disputent, le protègent difficilement face au développement, au tourisme et aux guerres, et la France en a fait une politique publique et un outil de diplomatie.</div>
 <div class="accord-section objectifs-sec">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -5484,7 +5492,7 @@ const matieres = [
         id:"environnement",
         title:"L'environnement, entre exploitation et protection : un enjeu planétaire",
         content:`
-<div class="fiche-ses fiche-hggsp" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses fiche-hggsp axes-rouges" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="aretenir" style="margin-bottom:14px"><strong>Le thème en une phrase :</strong> les sociétés ont toujours exploité leur environnement, puis ont cherché à le protéger à mesure que ses dégradations devenaient visibles ; l'environnement est une construction historique et politique, et le <span class="gl" data-gl="changement-climatique" role="button" tabindex="0">changement climatique</span>, d'origine humaine, en a fait un enjeu planétaire qui oblige les États à négocier malgré des intérêts divergents, comme le montrent les contrastes des États-Unis.</div>
 <div class="accord-section objectifs-sec">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -6411,7 +6419,7 @@ const matieres = [
         id:"connaissance",
         title:"L'enjeu de la connaissance",
         content:`
-<div class="fiche-ses fiche-hggsp" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses fiche-hggsp axes-rouges" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="aretenir" style="margin-bottom:14px"><strong>Le thème en une phrase :</strong> la connaissance est produite et diffusée par des communautés savantes, des États, des entreprises et des individus ; son accès s'est élargi (alphabétisation des femmes), sa production est devenue collective et internationale (radioactivité), et elle est un enjeu de <span class="gl" data-gl="puissance" role="button" tabindex="0">puissance</span> (renseignement, formation et <span class="gl" data-gl="transfert-technologie" role="button" tabindex="0">transferts de technologie</span> en Inde), jusque dans le <span class="gl" data-gl="cyberespace" role="button" tabindex="0">cyberespace</span>, où coopération et conflits se mêlent.</div>
 <div class="accord-section objectifs-sec">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -11107,7 +11115,7 @@ const matieres = [
         id:      "methodologie-hggsp",
         title:   "Méthodologie",
         content: `
-<div class="fiche-ses fiche-hggsp" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses fiche-hggsp axes-rouges" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="aretenir" style="margin-bottom:14px"><strong>L'épreuve en bref :</strong> l'épreuve écrite de spécialité HGGSP dure <strong>4 heures</strong> (coefficient 16) et comprend <strong>deux exercices notés chacun sur 10 points</strong>, portant sur des thèmes différents : une <strong>composition</strong> et une <strong>étude critique de documents</strong>. Chacun se prépare au brouillon (environ 1 heure) puis se rédige (environ 1 heure).</div>
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -11964,7 +11972,7 @@ const matieres = [
         id:      "croissance",
         title:   "Quels sont les sources et les défis de la croissance économique ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
     <span>I — Quelles sont les sources de la croissance économique ?</span>
@@ -13222,7 +13230,7 @@ const matieres = [
         id:      "commerce-international",
         title:   "Quels sont les fondements du commerce international et de l'internationalisation de la production ?",
         content: `
-<div class="fiche-ses fiche-hggsp" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses fiche-hggsp axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="aretenir" style="margin-bottom:14px"><strong>Le thème en une phrase :</strong> les pays échangent parce qu'ils sont différents (<span class="gl" data-gl="avantage-comparatif" role="button" tabindex="0">avantages comparatifs</span> fondés sur les <span class="gl" data-gl="dotations-factorielles" role="button" tabindex="0">dotations factorielles</span> et technologiques) mais aussi parce qu'ils se ressemblent (<span class="gl" data-gl="differenciation" role="button" tabindex="0">différenciation des produits</span>, <span class="gl" data-gl="economies-echelle" role="button" tabindex="0">économies d'échelle</span>, <span class="gl" data-gl="fragmentation" role="button" tabindex="0">fragmentation de la chaîne de valeur</span>) ; ce sont les firmes les plus productives qui exportent et qui organisent des <span class="gl" data-gl="cvm" role="button" tabindex="0">chaînes de valeur mondiales</span>, et ce commerce fait baisser les prix et les <span class="gl" data-gl="inegalites-entre-pays" role="button" tabindex="0">inégalités entre pays</span> tout en accroissant les <span class="gl" data-gl="inegalites-internes" role="button" tabindex="0">inégalités internes</span>, ce qui nourrit le débat entre <span class="gl" data-gl="libre-echange" role="button" tabindex="0">libre-échange</span> et <span class="gl" data-gl="protectionnisme" role="button" tabindex="0">protectionnisme</span>.</div>
 <div class="accord-section objectifs-sec">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -18992,7 +19000,7 @@ const matieres = [
         id:      "chomage",
         title:   "Comment lutter contre le chômage ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
     <span>I — Définir et mesurer le chômage, le sous-emploi et l'emploi</span>
@@ -20376,7 +20384,7 @@ const matieres = [
         id:      "crises-financieres",
         title:   "Comment expliquer les crises financières et réguler le système financier ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="tampon-hp" role="note">Hors programme<span>Thème non évalué à l'épreuve écrite du bac 2027 (il peut servir au Grand oral).</span></div>
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -21647,7 +21655,7 @@ const matieres = [
         id:      "politiques-europeennes",
         title:   "Quelles politiques économiques dans le cadre européen ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
     <span>I — L'intégration européenne : marché unique et zone euro</span>
@@ -22727,7 +22735,7 @@ const matieres = [
         id:      "societe-francaise",
         title:   "Comment est structurée la société française actuelle ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="aretenir" style="margin-bottom:14px"><strong>Objectifs d'apprentissage :</strong><br>• Savoir identifier les multiples facteurs de structuration et de hiérarchisation de l'espace social (catégorie socioprofessionnelle, revenu, diplôme, composition du ménage, position dans le cycle de vie, sexe, lieu de résidence).<br>• Comprendre les principales évolutions de la structure socioprofessionnelle en France depuis la seconde moitié du XX<sup>e</sup> siècle (salarisation, tertiarisation, élévation du niveau de qualification, féminisation des emplois).<br>• Connaître les théories des classes et de la stratification sociale dans la tradition sociologique (Marx, Weber) ; comprendre que la pertinence d'une approche en termes de classes sociales pour rendre compte de la société française fait l'objet de débats théoriques et statistiques : évolution des distances inter- et intra-classes, articulation avec les rapports sociaux de genre, identifications subjectives à un groupe social, multiplication des facteurs d'individualisation.<br><br><strong>Point de départ :</strong> la crise sanitaire de 2020 a révélé des inégalités multiples : logement (surface, équipement), travail (métiers peu payés et exposés — aides-soignantes, caissières, livreurs, éboueurs — contre télétravail protecteur), emploi (intérimaires, contrats courts, petits indépendants), âge (les personnes âgées les plus exposées aux formes graves), territoire (départements denses plus touchés, offre de soins inégale). Ce chapitre donne des grilles de lecture de ces inégalités et de leur enchâssement.</div>
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -24561,7 +24569,7 @@ const matieres = [
         id:      "ecole",
         title:   "Quelle est l'action de l'École sur les destins individuels et sur l'évolution de la société ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="tampon-hp" role="note">Hors programme<span>Thème non évalué à l'épreuve écrite du bac 2027 (il peut servir au Grand oral).</span></div>
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -25020,7 +25028,7 @@ const matieres = [
         id:      "mobilite-sociale",
         title:   "Quelles sont les caractéristiques contemporaines et les facteurs de la mobilité sociale ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
     <span>I — Définir et mesurer la mobilité sociale</span>
@@ -25536,7 +25544,7 @@ const matieres = [
         id:      "travail-emploi",
         title:   "Quelles mutations du travail et de l'emploi ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
     <span>I — Travail, activité, emploi, chômage : des frontières brouillées</span>
@@ -26037,7 +26045,7 @@ const matieres = [
         id:      "engagement-politique",
         title:   "Comment expliquer l'engagement politique dans les sociétés démocratiques ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
     <span>I — Les formes de l'engagement politique et ses raisons</span>
@@ -26444,7 +26452,7 @@ const matieres = [
         id:      "justice-sociale",
         title:   "Quelles inégalités sont compatibles avec les différentes conceptions de la justice sociale ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="tampon-hp" role="note">Hors programme<span>Thème non évalué à l'épreuve écrite du bac 2027 (il peut servir au Grand oral).</span></div>
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
@@ -26966,7 +26974,7 @@ const matieres = [
         id:      "environnement-ses",
         title:   "Quelle action publique pour l'environnement ?",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
     <span>I — La construction des questions environnementales et les échelles de l'action publique</span>
@@ -27378,7 +27386,7 @@ const matieres = [
         id:      "methodologie-ses",
         title:   "Méthodologie",
         content: `
-<div class="fiche-ses" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
+<div class="fiche-ses axes-bleus" style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:var(--text);max-width:760px;">
 <div class="aretenir" style="margin-bottom:14px">Épreuve écrite de spécialité SES : <strong>4 heures</strong>, coefficient 16. Le candidat choisit entre l'<strong>épreuve composée</strong> (EC1 + EC2 + EC3) et la <strong>dissertation</strong> s'appuyant sur un dossier documentaire. Cette fiche détaille la dissertation, de l'analyse du sujet à la conclusion, avec une méthode complète de <strong>problématisation</strong> et un exemple corrigé.</div>
 <div class="accord-section">
   <button type="button" class="accord-h1" onclick="toggleAccord(this)" aria-expanded="false">
