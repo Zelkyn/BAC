@@ -668,6 +668,9 @@ body.night .gl { color: #7fb0ff; }
 #gl-retour { display: none; margin-top: 4px; font-size: 14px; border: 1px solid rgba(127,127,127,0.35); background: transparent; color: var(--text); border-radius: 16px; padding: 4px 12px; cursor: pointer; font-family: inherit; }
 .tampon-hp { display: block; width: fit-content; max-width: 100%; margin: 4px auto 18px; padding: 8px 18px; border: 3px double #c0392b; border-radius: 8px; color: #c0392b; font-family: "Courier New", monospace; font-weight: 700; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; text-align: center; transform: rotate(-3deg); background: rgba(192,57,43,0.05); }
 .tampon-hp span { display: block; font-size: 12px; letter-spacing: 0.5px; text-transform: none; font-weight: 600; margin-top: 4px; }
+.card.verrou { cursor: default; opacity: 0.55; filter: grayscale(0.6); }
+.card.verrou:hover { transform: none; box-shadow: none; }
+.verrou-mini { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--text); opacity: 0.8; }
 .tampon-hp-mini { display: inline-block; margin-top: 6px; padding: 2px 8px; border: 2px solid #c0392b; border-radius: 5px; color: #c0392b; font-family: "Courier New", monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; transform: rotate(-2deg); }
 body.night .tampon-hp, body.night .tampon-hp-mini { color: #ff7b6b; border-color: #ff7b6b; }
 .notions-table td:first-child { width: 34%; }
@@ -206821,10 +206824,13 @@ function toggleAccord(el){
 const normTxt = t => (t||"").replace(/[\s\S]/g, c => (c.normalize("NFD")[0] || c).toLowerCase()[0]);
 const escTxt = t => (t||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 let searchIndex = null;
+const MATIERES_VERROUILLEES = ["hlp", "maths", "pc", "svt", "amc"];
+const estVerrouillee = id => MATIERES_VERROUILLEES.includes(id);
 function buildSearchIndex(){
   const parser = new DOMParser();
   const idx = [];
   matieres.forEach(m => {
+    if (estVerrouillee(m.id)) return;
     idx.push({ type: "Matière", label: m.title, texte: m.sub || "", ouvrir: `ouvrirMatiere('${m.id}')` });
     (m.fiches || []).forEach(f => {
       let texte = "";
@@ -206883,7 +206889,12 @@ function renderHome(){
   document.getElementById("searchWrap").classList.toggle("has-q", !!q);
   if (q) { document.getElementById("contentList").innerHTML = resultatsRecherche(q); return; }
   document.getElementById("contentList").innerHTML =
-    matieres.map(m => `
+    [...matieres.filter(m => !estVerrouillee(m.id)), ...matieres.filter(m => estVerrouillee(m.id))].map(m => estVerrouillee(m.id) ? `
+      <div class="card verrou" aria-disabled="true">
+        <div class="card-title">🔒 ${m.title}</div>
+        ${m.sub ? `<div class="card-sub">${m.sub}</div>` : ""}
+        <span class="verrou-mini">Verrouillé</span>
+      </div>` : `
       <div class="card" onclick="ouvrirMatiere('${m.id}')">
         <div class="card-title">${m.title}</div>
         ${m.sub ? `<div class="card-sub">${m.sub}</div>` : ""}
@@ -206892,7 +206903,7 @@ function renderHome(){
 }
 function ouvrirMatiere(id){
   const m = matieres.find(x => x.id === id);
-  if(!m) return;
+  if(!m || estVerrouillee(id)) return;
   currentMatiere = m;
   afficherViewer(m.title);
   if(m.fiches && m.fiches.length > 0){
@@ -206916,7 +206927,7 @@ function typeset(el){
 }
 function ouvrirFiche(matiereId, ficheId){
   const m = matieres.find(x => x.id === matiereId);
-  if(!m) return;
+  if(!m || estVerrouillee(matiereId)) return;
   const f = m.fiches.find(x => x.id === ficheId);
   if(!f) return;
   afficherViewer(f.title);
